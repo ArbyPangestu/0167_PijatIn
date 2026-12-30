@@ -8,7 +8,8 @@ data class DataTerapis(
     val id: Int = 0,                    // 0 = data baru (tidak ikut dikirim)
     val nama: String,
     val gender: String,
-    val status: String = StatusTerapis.AKTIF
+    // Tanpa nilai bawaan agar status selalu ikut dikirim saat ubah terapis
+    val status: String
 )
 
 // Pilihan gender, nilainya harus sama dengan ENUM di backend
