@@ -1,3 +1,96 @@
 <resources>
+    <!-- Nama aplikasi -->
     <string name="app_name">PijatIn</string>
+    <string name="tagline">Pijat panggilan ke rumah, pilih jadwal terapis dengan mudah</string>
+
+    <!-- Umum -->
+    <string name="back">Kembali</string>
+    <string name="loading">Loading..</string>
+    <string name="gagal">Gagal memuat data</string>
+    <string name="retry">Coba Lagi</string>
+    <string name="server_tidak_terhubung">Tidak dapat terhubung ke server</string>
+    <string name="terjadi_kesalahan">Terjadi kesalahan, silakan coba lagi</string>
+    <string name="btn_simpan">Simpan</string>
+    <string name="ok">OK</string>
+    <string name="batal">Batal</string>
+    <string name="yes">Ya</string>
+    <string name="no">Tidak</string>
+    <string name="attention">Perhatian !</string>
+    <string name="berhasil">Berhasil</string>
+    <string name="tanpa_data">-</string>
+    <string name="required_field">* wajib diisi</string>
+    <string name="opsional">(opsional)</string>
+    <string name="semua">Semua</string>
+    <string name="delete">Hapus</string>
+    <string name="update">Ubah</string>
+    <string name="tambah">Tambah</string>
+    <string name="cari">Cari</string>
+    <string name="deskripsi_no_item">Data tidak ditemukan</string>
+
+    <!-- Halaman login -->
+    <string name="login">Login</string>
+    <string name="deskripsi_login">Masuk untuk memesan atau mengelola layanan pijat</string>
+    <string name="email">Email*</string>
+    <string name="password">Password*</string>
+    <string name="btn_login">Masuk</string>
+    <string name="login_gagal">Login gagal, periksa email dan password</string>
+    <string name="belum_punya_akun">Belum punya akun? Daftar</string>
+
+    <!-- Halaman registrasi -->
+    <string name="register">Register</string>
+    <string name="deskripsi_register">Buat akun Pelanggan untuk memesan layanan pijat</string>
+    <string name="btn_register">Daftar</string>
+    <string name="sudah_punya_akun">Sudah punya akun? Masuk</string>
+    <string name="register_gagal">Registrasi gagal, periksa kembali data</string>
+    <string name="register_berhasil">Registrasi berhasil, silakan login</string>
+    <string name="petunjuk_password">Minimal 8 karakter, berisi huruf dan angka, tanpa spasi</string>
+
+    <!-- Keluar -->
+    <string name="keluar">Keluar</string>
+    <string name="tanya_keluar">Apakah yakin ingin keluar dari akun ini?</string>
+
+    <!-- Pesan validasi (sama dengan pesan validasi backend) -->
+    <string name="val_wajib_diisi">%1$s wajib diisi</string>
+    <string name="val_wajib_dipilih">%1$s wajib dipilih</string>
+    <string name="val_huruf_spasi">%1$s hanya boleh berisi huruf dan spasi</string>
+    <string name="val_panjang">%1$s harus %2$s sampai %3$s karakter</string>
+    <string name="val_maksimal">%1$s maksimal %2$s karakter</string>
+    <string name="val_angka_bulat">%1$s harus berupa angka bulat</string>
+    <string name="val_rentang">%1$s harus %2$s sampai %3$s</string>
+    <string name="val_rentang_satuan">%1$s harus %2$s sampai %3$s %4$s</string>
+    <string name="val_email_format">Format email tidak valid</string>
+    <string name="val_password_spasi">Password tidak boleh mengandung spasi</string>
+    <string name="val_password_minimal">Password minimal %1$s karakter</string>
+    <string name="val_password_huruf_angka">Password harus mengandung huruf dan angka</string>
+    <string name="val_wa_angka">Nomor WhatsApp hanya boleh berisi angka</string>
+    <string name="val_wa_panjang">Nomor WhatsApp harus %1$s sampai %2$s digit</string>
+    <string name="val_wa_awalan">Nomor WhatsApp harus diawali 08 atau 62</string>
+    <string name="val_alamat_karakter">Alamat hanya boleh berisi huruf, angka, spasi, dan tanda . , / -</string>
+    <string name="val_link_maps">Tautan Google Maps tidak valid</string>
+
+    <!-- Label kolom untuk pesan validasi -->
+    <string name="label_email">Email</string>
+    <string name="label_password">Password</string>
+    <string name="label_nama">Nama</string>
+    <string name="label_nama_terapis">Nama terapis</string>
+    <string name="label_nama_layanan">Nama layanan</string>
+    <string name="label_deskripsi">Deskripsi</string>
+    <string name="label_durasi">Durasi</string>
+    <string name="label_tarif">Tarif</string>
+    <string name="label_alamat">Alamat</string>
+    <string name="label_tautan_maps">Tautan Google Maps</string>
+    <string name="label_no_whatsapp">Nomor WhatsApp</string>
+    <string name="label_gender">Gender</string>
+    <string name="label_status">Status</string>
+    <string name="label_peran">Peran</string>
+    <string name="label_terapis">Terapis</string>
+    <string name="label_tanggal">Tanggal</string>
+    <string name="label_jam">Jam</string>
+    <string name="satuan_menit">menit</string>
+
+    <!-- Format angka, harga, dan tanggal -->
+    <string name="format_harga">Rp %1$s</string>
+    <string name="locale_angka" translatable="false">id-ID</string>
+    <string name="format_tanggal" translatable="false">yyyy-MM-dd</string>
+    <string name="zona_waktu" translatable="false">UTC</string>
 </resources>
