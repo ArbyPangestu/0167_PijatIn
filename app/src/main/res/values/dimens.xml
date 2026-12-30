@@ -1,17 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Jarak -->
+    <dimen name="padding_extra_small">4dp</dimen>
     <dimen name="padding_small">8dp</dimen>
     <dimen name="padding_medium">16dp</dimen>
     <dimen name="padding_large">20dp</dimen>
     <dimen name="padding_extra_large">32dp</dimen>
 
+    <!-- Sudut membulat -->
+    <dimen name="sudut_kecil">8dp</dimen>
+    <dimen name="sudut_sedang">12dp</dimen>
+    <dimen name="sudut_besar">16dp</dimen>
+    <dimen name="sudut_sangat_besar">28dp</dimen>
+
     <!-- Ukuran komponen -->
-    <dimen name="loading_img_size">200dp</dimen>
     <dimen name="card_elevation">2dp</dimen>
     <dimen name="progress_size">24dp</dimen>
     <dimen name="progress_stroke">2dp</dimen>
     <dimen name="logo_size">96dp</dimen>
-    <dimen name="ikon_menu_size">40dp</dimen>
+    <dimen name="logo_kecil_size">56dp</dimen>
+    <dimen name="ikon_menu_size">28dp</dimen>
+    <dimen name="ikon_bulat_size">48dp</dimen>
+    <dimen name="tinggi_tombol">52dp</dimen>
     <dimen name="divider_tebal">1dp</dimen>
+    <!-- Ruang kosong di bawah daftar agar item terakhir tidak tertutup tombol tambah -->
+    <dimen name="ruang_fab">88dp</dimen>
 </resources>

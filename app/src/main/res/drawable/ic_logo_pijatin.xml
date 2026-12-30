@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logo PijatIn: bunga teratai, lambang relaksasi dan ketenangan -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Kelopak tengah -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M24,6C28.5,12 30,20.5 24,30C18,20.5 19.5,12 24,6Z" />
+    <!-- Kelopak kiri -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M8,14C16,15 21.5,21.5 22.5,31C13.5,30.5 8,24 8,14Z" />
+    <!-- Kelopak kanan -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M40,14C32,15 26.5,21.5 25.5,31C34.5,30.5 40,24 40,14Z" />
+    <!-- Dasar daun -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M6,33C13,40.5 35,40.5 42,33C35,37 13,37 6,33Z" />
+</vector>
