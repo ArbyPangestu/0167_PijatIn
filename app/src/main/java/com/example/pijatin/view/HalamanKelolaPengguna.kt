@@ -3,21 +3,21 @@ package com.example.pijatin.view
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
@@ -57,6 +57,7 @@ import com.example.pijatin.viewmodel.StatusSimpan
 import com.example.pijatin.viewmodel.StatusUIDetailPengguna
 import com.example.pijatin.viewmodel.StatusUiPengguna
 import com.example.pijatin.viewmodel.UIStatePengguna
+import com.example.pijatin.viewmodel.tampilJika
 import kotlinx.coroutines.launch
 
 // Teks peran untuk ditampilkan
@@ -129,7 +130,7 @@ fun KelolaPenggunaScreen(
                 is StatusUiPengguna.Success -> if (status.pengguna.isEmpty()) {
                     TeksDataKosong()
                 } else {
-                    LazyColumn {
+                    LazyColumn(contentPadding = PaddingValues(bottom = dimensionResource(id = R.dimen.ruang_fab))) {
                         items(items = status.pengguna, key = { it.id }) { pengguna ->
                             ItemPengguna(
                                 pengguna = pengguna,
@@ -148,29 +149,33 @@ fun KelolaPenggunaScreen(
 // Card satu pengguna: nama, email, dan peran
 @Composable
 fun ItemPengguna(pengguna: DataPengguna, modifier: Modifier = Modifier) {
-    Card(
-        modifier = modifier.fillMaxWidth(),
-        elevation = CardDefaults.cardElevation(
-            defaultElevation = dimensionResource(id = R.dimen.card_elevation)
-        )
-    ) {
+    KartuDaftar(modifier = modifier) {
         Row(
-            modifier = Modifier.padding(dimensionResource(id = R.dimen.padding_large)),
-            verticalAlignment = Alignment.CenterVertically
+            modifier = Modifier.padding(dimensionResource(id = R.dimen.padding_medium)),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_medium))
         ) {
+            Icon(
+                imageVector = Icons.Default.AccountCircle,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(dimensionResource(id = R.dimen.ikon_bulat_size))
+            )
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = pengguna.nama ?: stringResource(R.string.tanpa_data),
-                    style = MaterialTheme.typography.titleLarge
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold
                 )
-                Text(text = pengguna.email, style = MaterialTheme.typography.bodyMedium)
+                Text(
+                    text = pengguna.email,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
-            Spacer(Modifier.padding(start = dimensionResource(id = R.dimen.padding_small)))
-            Text(
-                text = labelPeran(pengguna.role),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                color = if (pengguna.role == PeranPengguna.ADMIN) {
+            LabelStatus(
+                teks = labelPeran(pengguna.role),
+                warna = if (pengguna.role == PeranPengguna.ADMIN) {
                     MaterialTheme.colorScheme.secondary
                 } else {
                     MaterialTheme.colorScheme.primary
@@ -242,13 +247,15 @@ fun FormTambahPengguna(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_small))
     ) {
+        var emailDisentuh by rememberSaveable { mutableStateOf(false) }
+        val galatEmailTampil = uiStatePengguna.galatEmail.tampilJika(detail.email, emailDisentuh)
         OutlinedTextField(
             value = detail.email,
-            onValueChange = { onValueChange(detail.copy(email = it.take(BatasInput.EMAIL_MAKS))) },
+            onValueChange = { emailDisentuh = true; onValueChange(detail.copy(email = it.take(BatasInput.EMAIL_MAKS))) },
             label = { Text(stringResource(R.string.email)) },
-            isError = uiStatePengguna.galatEmail != null,
-            supportingText = if (uiStatePengguna.galatEmail != null) {
-                { Text(teksValidasi(uiStatePengguna.galatEmail)) }
+            isError = galatEmailTampil != null,
+            supportingText = if (galatEmailTampil != null) {
+                { Text(teksValidasi(galatEmailTampil)) }
             } else null,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
             modifier = Modifier.fillMaxWidth(),
@@ -256,28 +263,33 @@ fun FormTambahPengguna(
             singleLine = true
         )
 
+        var passwordDisentuh by rememberSaveable { mutableStateOf(false) }
+        val galatPasswordTampil = uiStatePengguna.galatPassword.tampilJika(detail.password, passwordDisentuh)
         OutlinedTextField(
             value = detail.password,
             onValueChange = {
+                passwordDisentuh = true
                 onValueChange(detail.copy(password = it.filterNot { c -> c.isWhitespace() }.take(BatasInput.PASSWORD_MAKS)))
             },
             label = { Text(stringResource(R.string.password)) },
             visualTransformation = PasswordVisualTransformation(),
-            isError = uiStatePengguna.galatPassword != null,
-            supportingText = { TeksBantuanInput(uiStatePengguna.galatPassword, R.string.petunjuk_password) },
+            isError = galatPasswordTampil != null,
+            supportingText = { TeksBantuanInput(galatPasswordTampil, R.string.petunjuk_password) },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
             modifier = Modifier.fillMaxWidth(),
             enabled = enabled,
             singleLine = true
         )
 
+        var namaDisentuh by rememberSaveable { mutableStateOf(false) }
+        val galatNamaTampil = uiStatePengguna.galatNama.tampilJika(detail.nama, namaDisentuh)
         OutlinedTextField(
             value = detail.nama,
-            onValueChange = { onValueChange(detail.copy(nama = it.take(BatasInput.NAMA_MAKS))) },
+            onValueChange = { namaDisentuh = true; onValueChange(detail.copy(nama = it.take(BatasInput.NAMA_MAKS))) },
             label = { Text(stringResource(R.string.field_nama)) },
-            isError = uiStatePengguna.galatNama != null,
-            supportingText = if (uiStatePengguna.galatNama != null) {
-                { Text(teksValidasi(uiStatePengguna.galatNama)) }
+            isError = galatNamaTampil != null,
+            supportingText = if (galatNamaTampil != null) {
+                { Text(teksValidasi(galatNamaTampil)) }
             } else null,
             modifier = Modifier.fillMaxWidth(),
             enabled = enabled,
@@ -400,10 +412,8 @@ fun DetailPenggunaScreen(
                         BarisDetailData(labelResID = R.string.label_detail_email, itemDetail = pengguna.email)
                         BarisDetailData(labelResID = R.string.label_detail_peran, itemDetail = labelPeran(pengguna.role))
                         BarisDetailData(labelResID = R.string.label_detail_whatsapp, itemDetail = pengguna.noWhatsapp ?: kosong)
-                        Text(text = stringResource(R.string.label_detail_alamat))
-                        Text(text = pengguna.alamat ?: kosong, fontWeight = FontWeight.Bold)
-                        Text(text = stringResource(R.string.label_detail_link_maps))
-                        Text(text = pengguna.linkMaps ?: kosong, fontWeight = FontWeight.Bold)
+                        BarisDetailPanjang(labelResID = R.string.label_detail_alamat, itemDetail = pengguna.alamat ?: kosong)
+                        BarisTautanMaps(link = pengguna.linkMaps)
                     }
 
                     // Pesan gagal hapus, contoh: akun sendiri atau masih memiliki pesanan

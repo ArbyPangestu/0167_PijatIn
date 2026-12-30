@@ -1,9 +1,11 @@
 package com.example.pijatin.view
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
@@ -47,6 +49,7 @@ import com.example.pijatin.viewmodel.PenyediaViewModel
 import com.example.pijatin.viewmodel.StatusSimpan
 import com.example.pijatin.viewmodel.StatusUIDetailLayanan
 import com.example.pijatin.viewmodel.UIStateLayanan
+import com.example.pijatin.viewmodel.tampilJika
 import kotlinx.coroutines.launch
 
 // Kelola Layanan: daftar dan pencarian layanan memakai BerandaViewModel (REQ-14, REQ-17)
@@ -215,42 +218,48 @@ fun FormLayanan(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_small))
     ) {
+        var namaDisentuh by rememberSaveable { mutableStateOf(false) }
+        val galatNamaTampil = uiStateLayanan.galatNama.tampilJika(detail.namaLayanan, namaDisentuh)
         // Nama layanan: hanya huruf dan spasi, 3-100 karakter
         OutlinedTextField(
             value = detail.namaLayanan,
-            onValueChange = { onValueChange(detail.copy(namaLayanan = it.take(BatasInput.NAMA_MAKS))) },
+            onValueChange = { namaDisentuh = true; onValueChange(detail.copy(namaLayanan = it.take(BatasInput.NAMA_MAKS))) },
             label = { Text(stringResource(R.string.field_nama_layanan)) },
-            isError = uiStateLayanan.galatNama != null,
-            supportingText = if (uiStateLayanan.galatNama != null) {
-                { Text(teksValidasi(uiStateLayanan.galatNama)) }
+            isError = galatNamaTampil != null,
+            supportingText = if (galatNamaTampil != null) {
+                { Text(teksValidasi(galatNamaTampil)) }
             } else null,
             modifier = Modifier.fillMaxWidth(),
             enabled = enabled,
             singleLine = true
         )
 
+        var deskripsiDisentuh by rememberSaveable { mutableStateOf(false) }
+        val galatDeskripsiTampil = uiStateLayanan.galatDeskripsi.tampilJika(detail.deskripsi, deskripsiDisentuh)
         // Deskripsi: 10-500 karakter
         OutlinedTextField(
             value = detail.deskripsi,
-            onValueChange = { onValueChange(detail.copy(deskripsi = it.take(BatasInput.DESKRIPSI_MAKS))) },
+            onValueChange = { deskripsiDisentuh = true; onValueChange(detail.copy(deskripsi = it.take(BatasInput.DESKRIPSI_MAKS))) },
             label = { Text(stringResource(R.string.field_deskripsi)) },
-            isError = uiStateLayanan.galatDeskripsi != null,
-            supportingText = if (uiStateLayanan.galatDeskripsi != null) {
-                { Text(teksValidasi(uiStateLayanan.galatDeskripsi)) }
+            isError = galatDeskripsiTampil != null,
+            supportingText = if (galatDeskripsiTampil != null) {
+                { Text(teksValidasi(galatDeskripsiTampil)) }
             } else null,
             modifier = Modifier.fillMaxWidth(),
             enabled = enabled,
             minLines = 3
         )
 
+        var durasiDisentuh by rememberSaveable { mutableStateOf(false) }
+        val galatDurasiTampil = uiStateLayanan.galatDurasi.tampilJika(detail.durasiMenit, durasiDisentuh)
         // Durasi: hanya angka, 1-90 menit
         OutlinedTextField(
             value = detail.durasiMenit,
-            onValueChange = { onValueChange(detail.copy(durasiMenit = it.filter { c -> c.isDigit() }.take(MAKS_DIGIT_DURASI))) },
+            onValueChange = { durasiDisentuh = true; onValueChange(detail.copy(durasiMenit = it.filter { c -> c.isDigit() }.take(MAKS_DIGIT_DURASI))) },
             label = { Text(stringResource(R.string.field_durasi)) },
-            isError = uiStateLayanan.galatDurasi != null,
-            supportingText = if (uiStateLayanan.galatDurasi != null) {
-                { Text(teksValidasi(uiStateLayanan.galatDurasi)) }
+            isError = galatDurasiTampil != null,
+            supportingText = if (galatDurasiTampil != null) {
+                { Text(teksValidasi(galatDurasiTampil)) }
             } else null,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             modifier = Modifier.fillMaxWidth(),
@@ -258,14 +267,16 @@ fun FormLayanan(
             singleLine = true
         )
 
+        var tarifDisentuh by rememberSaveable { mutableStateOf(false) }
+        val galatTarifTampil = uiStateLayanan.galatTarif.tampilJika(detail.tarif, tarifDisentuh)
         // Tarif: hanya angka, 1 sampai 10.000.000
         OutlinedTextField(
             value = detail.tarif,
-            onValueChange = { onValueChange(detail.copy(tarif = it.filter { c -> c.isDigit() }.take(MAKS_DIGIT_TARIF))) },
+            onValueChange = { tarifDisentuh = true; onValueChange(detail.copy(tarif = it.filter { c -> c.isDigit() }.take(MAKS_DIGIT_TARIF))) },
             label = { Text(stringResource(R.string.field_tarif)) },
-            isError = uiStateLayanan.galatTarif != null,
-            supportingText = if (uiStateLayanan.galatTarif != null) {
-                { Text(teksValidasi(uiStateLayanan.galatTarif)) }
+            isError = galatTarifTampil != null,
+            supportingText = if (galatTarifTampil != null) {
+                { Text(teksValidasi(galatTarifTampil)) }
             } else null,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             modifier = Modifier.fillMaxWidth(),
@@ -375,7 +386,10 @@ fun TombolHapus(
         enabled = !sedangProses,
         shape = MaterialTheme.shapes.small,
         colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
-        modifier = modifier.fillMaxWidth()
+        border = BorderStroke(dimensionResource(id = R.dimen.divider_tebal), MaterialTheme.colorScheme.error),
+        modifier = modifier
+            .fillMaxWidth()
+            .heightIn(min = dimensionResource(id = R.dimen.tinggi_tombol))
     ) {
         Text(stringResource(R.string.delete))
     }

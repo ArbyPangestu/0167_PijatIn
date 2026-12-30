@@ -3,6 +3,7 @@ package com.example.pijatin.view
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -132,7 +133,7 @@ fun KelolaJadwalScreen(
                 is StatusUiJadwal.Success -> if (status.jadwal.isEmpty()) {
                     TeksDataKosong()
                 } else {
-                    LazyColumn {
+                    LazyColumn(contentPadding = PaddingValues(bottom = dimensionResource(id = R.dimen.ruang_fab))) {
                         items(items = status.jadwal, key = { it.id }) { jadwal ->
                             ItemJadwal(
                                 jadwal = jadwal,
@@ -149,14 +150,12 @@ fun KelolaJadwalScreen(
     }
 }
 
-// Teks status jadwal berwarna: tersedia hijau, dipesan merah
+// Label status jadwal: tersedia hijau, dipesan merah
 @Composable
 fun TeksStatusJadwal(status: String) {
-    Text(
-        text = labelStatusJadwal(status),
-        style = MaterialTheme.typography.titleMedium,
-        fontWeight = FontWeight.Bold,
-        color = if (status == StatusJadwal.TERSEDIA) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error
+    LabelStatus(
+        teks = labelStatusJadwal(status),
+        warna = if (status == StatusJadwal.TERSEDIA) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error
     )
 }
 

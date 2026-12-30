@@ -1,9 +1,11 @@
 package com.example.pijatin.view
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -200,7 +202,10 @@ fun TombolBatalAdmin(enabled: Boolean, onClick: () -> Unit, modifier: Modifier =
         enabled = enabled,
         shape = MaterialTheme.shapes.small,
         colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
-        modifier = modifier.fillMaxWidth()
+        border = BorderStroke(dimensionResource(id = R.dimen.divider_tebal), MaterialTheme.colorScheme.error),
+        modifier = modifier
+            .fillMaxWidth()
+            .heightIn(min = dimensionResource(id = R.dimen.tinggi_tombol))
     ) {
         Text(stringResource(R.string.btn_batalkan))
     }
