@@ -226,9 +226,7 @@ fun FormLayanan(
             onValueChange = { namaDisentuh = true; onValueChange(detail.copy(namaLayanan = it.take(BatasInput.NAMA_MAKS))) },
             label = { Text(stringResource(R.string.field_nama_layanan)) },
             isError = galatNamaTampil != null,
-            supportingText = if (galatNamaTampil != null) {
-                { Text(teksValidasi(galatNamaTampil)) }
-            } else null,
+            supportingText = { TeksBantuanInput(galatNamaTampil, R.string.petunjuk_nama_layanan) },
             modifier = Modifier.fillMaxWidth(),
             enabled = enabled,
             singleLine = true
@@ -242,9 +240,7 @@ fun FormLayanan(
             onValueChange = { deskripsiDisentuh = true; onValueChange(detail.copy(deskripsi = it.take(BatasInput.DESKRIPSI_MAKS))) },
             label = { Text(stringResource(R.string.field_deskripsi)) },
             isError = galatDeskripsiTampil != null,
-            supportingText = if (galatDeskripsiTampil != null) {
-                { Text(teksValidasi(galatDeskripsiTampil)) }
-            } else null,
+            supportingText = { TeksBantuanInput(galatDeskripsiTampil, R.string.petunjuk_deskripsi, BatasInput.DESKRIPSI_MIN, BatasInput.DESKRIPSI_MAKS) },
             modifier = Modifier.fillMaxWidth(),
             enabled = enabled,
             minLines = 3
@@ -258,9 +254,7 @@ fun FormLayanan(
             onValueChange = { durasiDisentuh = true; onValueChange(detail.copy(durasiMenit = it.filter { c -> c.isDigit() }.take(MAKS_DIGIT_DURASI))) },
             label = { Text(stringResource(R.string.field_durasi)) },
             isError = galatDurasiTampil != null,
-            supportingText = if (galatDurasiTampil != null) {
-                { Text(teksValidasi(galatDurasiTampil)) }
-            } else null,
+            supportingText = { TeksBantuanInput(galatDurasiTampil, R.string.petunjuk_durasi, BatasInput.DURASI_MIN, BatasInput.DURASI_MAKS) },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             modifier = Modifier.fillMaxWidth(),
             enabled = enabled,
@@ -275,9 +269,7 @@ fun FormLayanan(
             onValueChange = { tarifDisentuh = true; onValueChange(detail.copy(tarif = it.filter { c -> c.isDigit() }.take(MAKS_DIGIT_TARIF))) },
             label = { Text(stringResource(R.string.field_tarif)) },
             isError = galatTarifTampil != null,
-            supportingText = if (galatTarifTampil != null) {
-                { Text(teksValidasi(galatTarifTampil)) }
-            } else null,
+            supportingText = { TeksBantuanInput(galatTarifTampil, R.string.petunjuk_tarif) },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             modifier = Modifier.fillMaxWidth(),
             enabled = enabled,

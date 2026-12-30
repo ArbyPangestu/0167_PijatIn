@@ -254,9 +254,7 @@ fun FormTambahPengguna(
             onValueChange = { emailDisentuh = true; onValueChange(detail.copy(email = it.take(BatasInput.EMAIL_MAKS))) },
             label = { Text(stringResource(R.string.email)) },
             isError = galatEmailTampil != null,
-            supportingText = if (galatEmailTampil != null) {
-                { Text(teksValidasi(galatEmailTampil)) }
-            } else null,
+            supportingText = { TeksBantuanInput(galatEmailTampil, R.string.petunjuk_email) },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
             modifier = Modifier.fillMaxWidth(),
             enabled = enabled,
@@ -274,7 +272,7 @@ fun FormTambahPengguna(
             label = { Text(stringResource(R.string.password)) },
             visualTransformation = PasswordVisualTransformation(),
             isError = galatPasswordTampil != null,
-            supportingText = { TeksBantuanInput(galatPasswordTampil, R.string.petunjuk_password) },
+            supportingText = { TeksBantuanInput(galatPasswordTampil, R.string.petunjuk_password, BatasInput.PASSWORD_MIN) },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
             modifier = Modifier.fillMaxWidth(),
             enabled = enabled,
@@ -288,9 +286,7 @@ fun FormTambahPengguna(
             onValueChange = { namaDisentuh = true; onValueChange(detail.copy(nama = it.take(BatasInput.NAMA_MAKS))) },
             label = { Text(stringResource(R.string.field_nama)) },
             isError = galatNamaTampil != null,
-            supportingText = if (galatNamaTampil != null) {
-                { Text(teksValidasi(galatNamaTampil)) }
-            } else null,
+            supportingText = { TeksBantuanInput(galatNamaTampil, R.string.petunjuk_nama, BatasInput.NAMA_MIN, BatasInput.NAMA_MAKS) },
             modifier = Modifier.fillMaxWidth(),
             enabled = enabled,
             singleLine = true
