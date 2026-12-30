@@ -6,8 +6,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -73,10 +71,7 @@ fun FormPesananScreen(
 
                     // Jadwal sudah diambil orang lain sebelum form dibuka
                     if (status.jadwal == null) {
-                        Text(
-                            text = stringResource(R.string.jadwal_tidak_tersedia),
-                            color = MaterialTheme.colorScheme.error
-                        )
+                        PesanGagal(statusSimpan = StatusSimpan.Error(pesanRes = R.string.jadwal_tidak_tersedia))
                     } else {
                         Text(
                             text = stringResource(R.string.judul_data_diri),
@@ -122,37 +117,25 @@ fun RingkasanPesanan(
     jadwal: DataJadwal?,
     modifier: Modifier = Modifier
 ) {
-    Card(
-        modifier = modifier,
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.primaryContainer,
-            contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+    KartuDetail(modifier = modifier) {
+        BarisDetailData(labelResID = R.string.label_detail_layanan, itemDetail = layanan.namaLayanan)
+        BarisDetailData(
+            labelResID = R.string.label_detail_durasi,
+            itemDetail = stringResource(R.string.format_durasi, layanan.durasiMenit)
         )
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(dimensionResource(id = R.dimen.padding_medium)),
-            verticalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_small))
-        ) {
-            BarisDetailData(labelResID = R.string.label_detail_layanan, itemDetail = layanan.namaLayanan)
+        BarisDetailData(labelResID = R.string.label_detail_tarif, itemDetail = formatRupiah(layanan.tarif))
+        if (jadwal != null) {
             BarisDetailData(
-                labelResID = R.string.label_detail_durasi,
-                itemDetail = stringResource(R.string.format_durasi, layanan.durasiMenit)
+                labelResID = R.string.label_detail_terapis,
+                itemDetail = stringResource(R.string.format_terapis, jadwal.namaTerapis, labelGender(jadwal.gender))
             )
-            BarisDetailData(labelResID = R.string.label_detail_tarif, itemDetail = formatRupiah(layanan.tarif))
-            if (jadwal != null) {
-                BarisDetailData(
-                    labelResID = R.string.label_detail_terapis,
-                    itemDetail = stringResource(R.string.format_terapis, jadwal.namaTerapis, labelGender(jadwal.gender))
-                )
-                BarisDetailData(labelResID = R.string.label_detail_tanggal, itemDetail = formatTanggal(jadwal.tanggal))
-                BarisDetailData(labelResID = R.string.label_detail_jam, itemDetail = jadwal.jam)
-            }
-            Text(
-                text = stringResource(R.string.keterangan_bayar_tunai),
-                style = MaterialTheme.typography.bodySmall
-            )
+            BarisDetailData(labelResID = R.string.label_detail_tanggal, itemDetail = formatTanggal(jadwal.tanggal))
+            BarisDetailData(labelResID = R.string.label_detail_jam, itemDetail = jadwal.jam)
         }
+        Text(
+            text = stringResource(R.string.keterangan_bayar_tunai),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
     }
 }

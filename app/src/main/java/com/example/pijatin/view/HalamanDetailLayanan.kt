@@ -2,14 +2,14 @@ package com.example.pijatin.view
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -66,13 +66,12 @@ fun DetailLayananScreen(
                     )
 
                     // Tombol Pesan menuju Pilih Jadwal
-                    Button(
+                    TombolProses(
+                        teksRes = R.string.btn_pesan,
                         onClick = { navigateToPilihJadwal(status.satuLayanan.id) },
-                        shape = MaterialTheme.shapes.small,
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Text(stringResource(R.string.btn_pesan))
-                    }
+                        enabled = true,
+                        sedangProses = false
+                    )
                 }
             }
         }
@@ -85,36 +84,35 @@ fun DetailDataLayanan(
     layanan: DataLayanan,
     modifier: Modifier = Modifier
 ) {
-    Card(
-        modifier = modifier,
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.primaryContainer,
-            contentColor = MaterialTheme.colorScheme.onPrimaryContainer
-        )
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(dimensionResource(id = R.dimen.padding_medium)),
-            verticalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_medium))
+    KartuDetail(modifier = modifier) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_medium))
         ) {
+            LogoBulat(modifier = Modifier.size(dimensionResource(id = R.dimen.logo_kecil_size)))
             Text(
                 text = layanan.namaLayanan,
-                style = MaterialTheme.typography.titleLarge,
+                style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold
             )
-            Text(
-                text = layanan.deskripsi,
-                style = MaterialTheme.typography.bodyLarge
-            )
-            BarisDetailData(
-                labelResID = R.string.label_detail_durasi,
-                itemDetail = stringResource(R.string.format_durasi, layanan.durasiMenit)
-            )
-            BarisDetailData(
-                labelResID = R.string.label_detail_tarif,
-                itemDetail = formatRupiah(layanan.tarif)
-            )
         }
+        Text(
+            text = layanan.deskripsi,
+            style = MaterialTheme.typography.bodyLarge
+        )
+        HorizontalDivider(thickness = dimensionResource(id = R.dimen.divider_tebal))
+        BarisDetailData(
+            labelResID = R.string.label_detail_durasi,
+            itemDetail = stringResource(R.string.format_durasi, layanan.durasiMenit)
+        )
+        BarisDetailData(
+            labelResID = R.string.label_detail_tarif,
+            itemDetail = formatRupiah(layanan.tarif)
+        )
+        Text(
+            text = stringResource(R.string.keterangan_bayar_tunai),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
     }
 }
