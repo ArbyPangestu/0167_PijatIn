@@ -45,6 +45,29 @@
     <string name="register_berhasil">Registrasi berhasil, silakan login</string>
     <string name="petunjuk_password">Minimal 8 karakter, berisi huruf dan angka, tanpa spasi</string>
 
+    <!-- Splash -->
+    <string name="memeriksa_sesi">Memeriksa sesi login…</string>
+
+    <!-- Beranda Pelanggan -->
+    <string name="beranda">Layanan Pijat</string>
+    <string name="cari_layanan">Cari nama layanan</string>
+    <string name="format_durasi">%1$d menit</string>
+    <string name="label_durasi_tarif">%1$s · %2$s</string>
+
+    <!-- Dashboard Admin -->
+    <string name="dashboard_admin">Dashboard Admin</string>
+    <string name="sapaan_admin">Kelola data layanan pijat panggilan</string>
+    <string name="kelola_layanan">Kelola Layanan</string>
+    <string name="kelola_terapis">Kelola Terapis</string>
+    <string name="kelola_jadwal">Kelola Jadwal</string>
+    <string name="kelola_pesanan">Kelola Pesanan</string>
+    <string name="kelola_pengguna">Kelola Pengguna</string>
+    <string name="deskripsi_kelola_layanan">Paket pijat, durasi, dan tarif</string>
+    <string name="deskripsi_kelola_terapis">Nama, gender, dan status terapis</string>
+    <string name="deskripsi_kelola_jadwal">Tanggal dan jam sesi terapis</string>
+    <string name="deskripsi_kelola_pesanan">Konfirmasi, selesaikan, atau batalkan pesanan</string>
+    <string name="deskripsi_kelola_pengguna">Akun Admin dan Pelanggan</string>
+
     <!-- Keluar -->
     <string name="keluar">Keluar</string>
     <string name="tanya_keluar">Apakah yakin ingin keluar dari akun ini?</string>
@@ -90,7 +113,7 @@
 
     <!-- Format angka, harga, dan tanggal -->
     <string name="format_harga">Rp %1$s</string>
-    <string name="locale_angka" translatable="false">id-ID</string>
+    <string name="locale_harga" translatable="false">id-ID</string>
     <string name="format_tanggal" translatable="false">yyyy-MM-dd</string>
     <string name="zona_waktu" translatable="false">UTC</string>
 </resources>
