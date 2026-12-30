@@ -111,6 +111,90 @@
     <string name="label_jam">Jam</string>
     <string name="satuan_menit">menit</string>
 
+    <!-- Menu bawah Pelanggan -->
+    <string name="menu_layanan">Layanan</string>
+    <string name="menu_riwayat">Riwayat</string>
+    <string name="menu_bukti">Bukti</string>
+    <string name="menu_profil">Profil</string>
+
+    <!-- Judul halaman Pelanggan -->
+    <string name="detail_layanan">Detail Layanan</string>
+    <string name="pilih_jadwal">Pilih Jadwal</string>
+    <string name="form_pesanan">Form Pemesanan</string>
+    <string name="riwayat_pesanan">Riwayat Pesanan</string>
+    <string name="detail_pesanan">Detail Pesanan</string>
+    <string name="ubah_alamat">Ubah Alamat</string>
+    <string name="bukti_tersimpan">Bukti Tersimpan</string>
+    <string name="isi_bukti">Isi Bukti Pesanan</string>
+    <string name="profil">Profil</string>
+
+    <!-- Tombol -->
+    <string name="btn_pesan">Pesan</string>
+    <string name="btn_kirim_pesanan">Kirim</string>
+    <string name="btn_ubah_alamat">Ubah Alamat</string>
+    <string name="btn_batalkan">Batalkan Pesanan</string>
+    <string name="btn_simpan_bukti">Simpan Bukti</string>
+
+    <!-- Label detail -->
+    <string name="label_detail_layanan">Layanan :</string>
+    <string name="label_detail_durasi">Durasi :</string>
+    <string name="label_detail_tarif">Tarif :</string>
+    <string name="label_detail_terapis">Terapis :</string>
+    <string name="label_detail_tanggal">Tanggal :</string>
+    <string name="label_detail_jam">Jam :</string>
+    <string name="label_detail_nama">Nama :</string>
+    <string name="label_detail_whatsapp">WhatsApp :</string>
+    <string name="label_detail_alamat">Alamat :</string>
+    <string name="label_detail_link_maps">Tautan Google Maps :</string>
+    <string name="label_detail_status">Status :</string>
+
+    <!-- Form data diri -->
+    <string name="judul_data_diri">Data Diri dan Alamat Kunjungan</string>
+    <string name="field_nama">Nama*</string>
+    <string name="field_whatsapp">Nomor WhatsApp*</string>
+    <string name="field_whatsapp_opsional">Nomor WhatsApp (opsional)</string>
+    <string name="field_alamat">Alamat*</string>
+    <string name="field_alamat_opsional">Alamat (opsional)</string>
+    <string name="field_link_maps">Tautan Google Maps (opsional)</string>
+    <string name="petunjuk_whatsapp">Contoh: 081234567890</string>
+    <string name="petunjuk_alamat">Contoh: Jl. Kaliurang Km 5 No. 12, RT 03/RW 05, dekat Masjid Al Ikhlas</string>
+    <string name="petunjuk_link_maps">Contoh: https://maps.app.goo.gl/AbCd1234</string>
+
+    <!-- Jadwal dan terapis -->
+    <string name="filter_tanggal">Tanggal</string>
+    <string name="semua_tanggal">Semua</string>
+    <string name="gender_laki">Laki-laki</string>
+    <string name="gender_perempuan">Perempuan</string>
+    <string name="format_terapis">%1$s (%2$s)</string>
+    <string name="format_jadwal">%1$s, %2$s</string>
+    <string name="jadwal_tidak_tersedia">Jadwal sudah dipesan, silakan pilih jadwal lain</string>
+
+    <!-- Pesanan -->
+    <string name="cari_riwayat">Cari nama layanan</string>
+    <string name="format_nomor_pesanan">Pesanan #%1$d</string>
+    <string name="status_menunggu">Menunggu</string>
+    <string name="status_dikonfirmasi">Dikonfirmasi</string>
+    <string name="status_selesai">Selesai</string>
+    <string name="status_dibatalkan">Dibatalkan</string>
+    <string name="keterangan_bayar_tunai">Pembayaran dilakukan tunai langsung kepada terapis setelah layanan selesai.</string>
+    <string name="keterangan_hubungi_admin">Pesanan hanya dapat diubah atau dibatalkan saat berstatus menunggu. Silakan hubungi Admin jika ada kendala.</string>
+    <string name="tanya_batal_pesanan">Apakah yakin ingin membatalkan pesanan ini?</string>
+
+    <!-- Bukti pesanan lokal -->
+    <string name="bukti_berhasil_disimpan">Bukti berhasil disimpan sebagai bukti_pesanan_%1$d.txt</string>
+    <string name="bukti_gagal_disimpan">Bukti pesanan gagal disimpan</string>
+    <string name="bukti_gagal_dibaca">Bukti pesanan gagal dibaca</string>
+    <string name="bukti_kosong">Belum ada bukti tersimpan. Buka detail pesanan lalu tekan Simpan Bukti.</string>
+    <string name="format_disimpan">Disimpan: %1$s</string>
+    <string name="isi_berkas_bukti">BUKTI PESANAN PIJATIN\n\nNomor Pesanan: %1$d\nLayanan: %2$s\nTarif: %3$s\nTerapis: %4$s\nTanggal: %5$s\nJam: %6$s\nAlamat: %7$s\nStatus: %8$s\n\nDisimpan pada: %9$s\nPembayaran tunai kepada terapis.</string>
+
+    <!-- Profil -->
+    <string name="profil_berhasil_disimpan">Profil berhasil disimpan</string>
+
+    <!-- Format tanggal tampilan dan waktu simpan -->
+    <string name="format_tanggal_tampil" translatable="false">EEEE, d MMMM yyyy</string>
+    <string name="format_waktu_simpan" translatable="false">d MMMM yyyy HH:mm</string>
+
     <!-- Format angka, harga, dan tanggal -->
     <string name="format_harga">Rp %1$s</string>
     <string name="locale_harga" translatable="false">id-ID</string>
