@@ -25,8 +25,8 @@ class RegisterViewModel(private val repositoryAuth: RepositoryAuth) : ViewModel(
         uiStateRegister = UIStateRegister(
             detailRegister = detailRegister,
             isEntryValid = validasiInput(detailRegister),
-            galatEmail = galatJikaDiisi(detailRegister.email, ::cekEmail),
-            galatPassword = galatJikaDiisi(detailRegister.password, ::cekPassword)
+            galatEmail = cekEmail(detailRegister.email),
+            galatPassword = cekPassword(detailRegister.password)
         )
         if (statusRegister is StatusSimpan.Error) statusRegister = StatusSimpan.Idle
     }

@@ -51,6 +51,7 @@ import com.example.pijatin.uicontroller.route.DestinasiRiwayat
 import com.example.pijatin.viewmodel.BatasInput
 import com.example.pijatin.viewmodel.DetailDataDiri
 import com.example.pijatin.viewmodel.UIStateDataDiri
+import com.example.pijatin.viewmodel.tampilJika
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
@@ -265,31 +266,36 @@ fun FormDataDiri(
         verticalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_small))
     ) {
         if (!hanyaAlamat) {
+            var namaDisentuh by rememberSaveable { mutableStateOf(false) }
+            val galatNamaTampil = uiState.galatNama.tampilJika(detail.nama, namaDisentuh)
             // Nama: hanya huruf dan spasi, 3-100 karakter
             OutlinedTextField(
                 value = detail.nama,
-                onValueChange = { onValueChange(detail.copy(nama = it.take(BatasInput.NAMA_MAKS))) },
+                onValueChange = { namaDisentuh = true; onValueChange(detail.copy(nama = it.take(BatasInput.NAMA_MAKS))) },
                 label = { Text(stringResource(R.string.field_nama)) },
-                isError = uiState.galatNama != null,
-                supportingText = if (uiState.galatNama != null) {
-                    { Text(teksValidasi(uiState.galatNama)) }
+                isError = galatNamaTampil != null,
+                supportingText = if (galatNamaTampil != null) {
+                    { Text(teksValidasi(galatNamaTampil)) }
                 } else null,
                 modifier = Modifier.fillMaxWidth(),
                 enabled = enabled,
                 singleLine = true
             )
 
+            var whatsappDisentuh by rememberSaveable { mutableStateOf(false) }
+            val galatWhatsappTampil = uiState.galatWhatsapp.tampilJika(detail.noWhatsapp, whatsappDisentuh)
             // Nomor WhatsApp: hanya angka 10-15 digit, diawali 08 atau 62
             OutlinedTextField(
                 value = detail.noWhatsapp,
                 onValueChange = {
+                    whatsappDisentuh = true
                     onValueChange(detail.copy(noWhatsapp = it.filter { c -> c.isDigit() }.take(BatasInput.WHATSAPP_MAKS)))
                 },
                 label = {
                     Text(stringResource(if (wajibLengkap) R.string.field_whatsapp else R.string.field_whatsapp_opsional))
                 },
-                isError = uiState.galatWhatsapp != null,
-                supportingText = { TeksBantuanInput(uiState.galatWhatsapp, R.string.petunjuk_whatsapp) },
+                isError = galatWhatsappTampil != null,
+                supportingText = { TeksBantuanInput(galatWhatsappTampil, R.string.petunjuk_whatsapp) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
                 modifier = Modifier.fillMaxWidth(),
                 enabled = enabled,
@@ -297,29 +303,34 @@ fun FormDataDiri(
             )
         }
 
+        var alamatDisentuh by rememberSaveable { mutableStateOf(false) }
+        val galatAlamatTampil = uiState.galatAlamat.tampilJika(detail.alamat, alamatDisentuh)
         // Alamat beberapa baris dengan contoh patokan
         OutlinedTextField(
             value = detail.alamat,
-            onValueChange = { onValueChange(detail.copy(alamat = it.take(BatasInput.ALAMAT_MAKS))) },
+            onValueChange = { alamatDisentuh = true; onValueChange(detail.copy(alamat = it.take(BatasInput.ALAMAT_MAKS))) },
             label = {
                 Text(stringResource(if (wajibLengkap || hanyaAlamat) R.string.field_alamat else R.string.field_alamat_opsional))
             },
-            isError = uiState.galatAlamat != null,
-            supportingText = { TeksBantuanInput(uiState.galatAlamat, R.string.petunjuk_alamat) },
+            isError = galatAlamatTampil != null,
+            supportingText = { TeksBantuanInput(galatAlamatTampil, R.string.petunjuk_alamat) },
             modifier = Modifier.fillMaxWidth(),
             enabled = enabled,
             minLines = 3
         )
 
+        var linkMapsDisentuh by rememberSaveable { mutableStateOf(false) }
+        val galatLinkMapsTampil = uiState.galatLinkMaps.tampilJika(detail.linkMaps, linkMapsDisentuh)
         // Tautan Google Maps (opsional)
         OutlinedTextField(
             value = detail.linkMaps,
             onValueChange = {
+                linkMapsDisentuh = true
                 onValueChange(detail.copy(linkMaps = it.filterNot { c -> c.isWhitespace() }.take(BatasInput.LINK_MAPS_MAKS)))
             },
             label = { Text(stringResource(R.string.field_link_maps)) },
-            isError = uiState.galatLinkMaps != null,
-            supportingText = { TeksBantuanInput(uiState.galatLinkMaps, R.string.petunjuk_link_maps) },
+            isError = galatLinkMapsTampil != null,
+            supportingText = { TeksBantuanInput(galatLinkMapsTampil, R.string.petunjuk_link_maps) },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
             modifier = Modifier.fillMaxWidth(),
             enabled = enabled,

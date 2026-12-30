@@ -58,9 +58,9 @@ fun DetailPengguna.toUiStatePengguna(): UIStatePengguna {
     return UIStatePengguna(
         detailPengguna = this,
         isEntryValid = salahEmail == null && salahPassword == null && salahNama == null && peranValid,
-        galatEmail = if (email.isBlank()) null else salahEmail,
-        galatPassword = if (password.isEmpty()) null else salahPassword,
-        galatNama = if (nama.isBlank()) null else salahNama
+        galatEmail = salahEmail,
+        galatPassword = salahPassword,
+        galatNama = salahNama
     )
 }
 

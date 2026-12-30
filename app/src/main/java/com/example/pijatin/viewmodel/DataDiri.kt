@@ -39,10 +39,10 @@ fun DetailDataDiri.toUiStateDataDiri(wajibLengkap: Boolean = true, hanyaAlamat: 
     return UIStateDataDiri(
         detailDataDiri = this,
         isEntryValid = salahNama == null && salahWhatsapp == null && salahAlamat == null && salahLinkMaps == null,
-        // Pesan hanya tampil setelah kolom diisi, kolom kosong cukup menonaktifkan tombol
-        galatNama = if (nama.isBlank()) null else salahNama,
-        galatWhatsapp = if (noWhatsapp.isBlank()) null else salahWhatsapp,
-        galatAlamat = if (alamat.isBlank()) null else salahAlamat,
+        // Halaman menampilkan pesan setelah kolom diisi atau disentuh (lihat tampilJika)
+        galatNama = salahNama,
+        galatWhatsapp = salahWhatsapp,
+        galatAlamat = salahAlamat,
         galatLinkMaps = salahLinkMaps
     )
 }

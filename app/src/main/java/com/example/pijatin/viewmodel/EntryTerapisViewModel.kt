@@ -55,7 +55,7 @@ fun DetailTerapis.toUiStateTerapis(): UIStateTerapis {
     return UIStateTerapis(
         detailTerapis = this,
         isEntryValid = valid,
-        galatNama = if (nama.isBlank()) null else salahNama
+        galatNama = salahNama
     )
 }
 

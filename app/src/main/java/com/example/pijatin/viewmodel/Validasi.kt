@@ -53,9 +53,14 @@ private const val PATH_MAPS = "/maps"
 // Merapikan teks seperti backend: buang spasi di awal/akhir dan spasi ganda
 fun String.rapikan(): String = trim().replace(POLA_SPASI_GANDA, " ")
 
-// Pesan hanya ditampilkan jika kolom sudah diisi, kolom kosong cukup menonaktifkan tombol
+// Aturan untuk kolom opsional: kosong berarti valid, jika diisi baru diperiksa
 fun galatJikaDiisi(nilai: String, cek: (String) -> PesanValidasi?): PesanValidasi? =
     if (nilai.isBlank()) null else cek(nilai)
+
+// Pesan ditampilkan setelah kolom diisi atau pernah disentuh, agar form baru tidak langsung merah
+// tetapi kolom wajib yang dikosongkan kembali tetap diberi pesan "wajib diisi" (REQ-2)
+fun PesanValidasi?.tampilJika(nilai: String, disentuh: Boolean): PesanValidasi? =
+    if (disentuh || nilai.isNotBlank()) this else null
 
 // Email wajib, maksimal 100 karakter, format valid
 fun cekEmail(email: String): PesanValidasi? {

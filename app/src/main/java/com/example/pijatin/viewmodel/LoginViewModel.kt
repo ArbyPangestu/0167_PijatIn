@@ -32,7 +32,8 @@ class LoginViewModel(private val repositoryAuth: RepositoryAuth) : ViewModel() {
         uiStateLogin = UIStateLogin(
             detailLogin = detailLogin,
             isEntryValid = validasiInput(detailLogin),
-            galatEmail = galatJikaDiisi(detailLogin.email, ::cekEmail)
+            galatEmail = cekEmail(detailLogin.email),
+            galatPassword = if (detailLogin.password.isEmpty()) PesanValidasi(R.string.val_wajib_diisi, R.string.label_password) else null
         )
         // Pesan gagal sebelumnya dihapus saat pengguna mengubah isian
         if (statusLogin is StatusSimpan.Error) statusLogin = StatusSimpan.Idle
@@ -70,7 +71,8 @@ class LoginViewModel(private val repositoryAuth: RepositoryAuth) : ViewModel() {
 data class UIStateLogin(
     val detailLogin: DetailLogin = DetailLogin(),
     val isEntryValid: Boolean = false,
-    val galatEmail: PesanValidasi? = null
+    val galatEmail: PesanValidasi? = null,
+    val galatPassword: PesanValidasi? = null
 )
 
 data class DetailLogin(

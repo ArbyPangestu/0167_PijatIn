@@ -62,11 +62,11 @@ fun DetailLayanan.toUiStateLayanan(): UIStateLayanan {
     return UIStateLayanan(
         detailLayanan = this,
         isEntryValid = salahNama == null && salahDeskripsi == null && salahDurasi == null && salahTarif == null,
-        // Pesan hanya tampil setelah kolom diisi
-        galatNama = if (namaLayanan.isBlank()) null else salahNama,
-        galatDeskripsi = if (deskripsi.isBlank()) null else salahDeskripsi,
-        galatDurasi = if (durasiMenit.isBlank()) null else salahDurasi,
-        galatTarif = if (tarif.isBlank()) null else salahTarif
+        // Halaman menampilkan pesan setelah kolom diisi atau disentuh (lihat tampilJika)
+        galatNama = salahNama,
+        galatDeskripsi = salahDeskripsi,
+        galatDurasi = salahDurasi,
+        galatTarif = salahTarif
     )
 }
 
