@@ -81,5 +81,88 @@ object PenyediaViewModel {
         }
 
         initializer { ProfilViewModel(aplikasiPijatIn().container.repositoryPengguna) }
+
+        // Halaman Admin: Kelola Layanan (daftar memakai BerandaViewModel, detail memakai DetailLayananViewModel)
+        initializer { EntryLayananViewModel(aplikasiPijatIn().container.repositoryLayanan) }
+
+        initializer {
+            EditLayananViewModel(
+                this.createSavedStateHandle(),
+                aplikasiPijatIn().container.repositoryLayanan
+            )
+        }
+
+        // Kelola Terapis
+        initializer { KelolaTerapisViewModel(aplikasiPijatIn().container.repositoryTerapis) }
+
+        initializer { EntryTerapisViewModel(aplikasiPijatIn().container.repositoryTerapis) }
+
+        initializer {
+            EditTerapisViewModel(
+                this.createSavedStateHandle(),
+                aplikasiPijatIn().container.repositoryTerapis
+            )
+        }
+
+        initializer {
+            DetailTerapisViewModel(
+                this.createSavedStateHandle(),
+                aplikasiPijatIn().container.repositoryTerapis
+            )
+        }
+
+        // Kelola Jadwal
+        initializer { KelolaJadwalViewModel(aplikasiPijatIn().container.repositoryJadwal) }
+
+        initializer {
+            EntryJadwalViewModel(
+                aplikasiPijatIn().container.repositoryJadwal,
+                aplikasiPijatIn().container.repositoryTerapis
+            )
+        }
+
+        initializer {
+            EditJadwalViewModel(
+                this.createSavedStateHandle(),
+                aplikasiPijatIn().container.repositoryJadwal,
+                aplikasiPijatIn().container.repositoryTerapis
+            )
+        }
+
+        initializer {
+            DetailJadwalViewModel(
+                this.createSavedStateHandle(),
+                aplikasiPijatIn().container.repositoryJadwal
+            )
+        }
+
+        // Kelola Pesanan
+        initializer { KelolaPesananViewModel(aplikasiPijatIn().container.repositoryPesanan) }
+
+        initializer {
+            DetailPesananAdminViewModel(
+                this.createSavedStateHandle(),
+                aplikasiPijatIn().container.repositoryPesanan
+            )
+        }
+
+        // Kelola Pengguna
+        initializer { KelolaPenggunaViewModel(aplikasiPijatIn().container.repositoryPengguna) }
+
+        initializer { EntryPenggunaViewModel(aplikasiPijatIn().container.repositoryPengguna) }
+
+        initializer {
+            EditPenggunaViewModel(
+                this.createSavedStateHandle(),
+                aplikasiPijatIn().container.repositoryPengguna
+            )
+        }
+
+        initializer {
+            DetailPenggunaViewModel(
+                this.createSavedStateHandle(),
+                aplikasiPijatIn().container.repositoryPengguna
+            )
+        }
     }
 }
