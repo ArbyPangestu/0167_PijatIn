@@ -67,6 +67,7 @@ Aturan di aplikasi sama dengan backend, sehingga kesalahan terlihat sebelum data
 - Deskripsi 10 sampai 500 karakter, durasi 1 sampai 90 menit, tarif 1 sampai 10.000.000 (kolom angka hanya menerima angka).
 - Tanggal jadwal tidak dapat memilih tanggal yang sudah lewat; jam memakai pilihan jam sesi.
 - Pesan kesalahan muncul setelah kolom diisi atau diubah. Kolom wajib yang dikosongkan kembali menampilkan pesan "... wajib diisi".
+- Setiap kolom isian menampilkan petunjuk di bawah kolom (contoh isian atau batas karakter), lalu berganti menjadi pesan kesalahan berwarna merah jika isian tidak valid.
 - Tombol simpan nonaktif sampai semua isian valid, dan menampilkan indikator loading selama proses.
 
 ## 6. Progress Mingguan (Weekly Progress)
