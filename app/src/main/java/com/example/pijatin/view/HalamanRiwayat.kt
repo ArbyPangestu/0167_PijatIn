@@ -11,8 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -141,15 +139,10 @@ fun ItemPesanan(
     pesanan: DataPesanan,
     modifier: Modifier = Modifier
 ) {
-    Card(
-        modifier = modifier.fillMaxWidth(),
-        elevation = CardDefaults.cardElevation(
-            defaultElevation = dimensionResource(id = R.dimen.card_elevation)
-        )
-    ) {
+    KartuDaftar(modifier = modifier) {
         Column(
-            modifier = Modifier.padding(dimensionResource(id = R.dimen.padding_large)),
-            verticalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_small))
+            modifier = Modifier.padding(dimensionResource(id = R.dimen.padding_medium)),
+            verticalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_extra_small))
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -157,27 +150,37 @@ fun ItemPesanan(
             ) {
                 Text(
                     text = stringResource(R.string.format_nomor_pesanan, pesanan.id),
-                    style = MaterialTheme.typography.titleMedium
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Spacer(Modifier.weight(1f))
-                Text(
-                    text = labelStatusPesanan(pesanan.status),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = warnaStatusPesanan(pesanan.status)
+                LabelStatus(
+                    teks = labelStatusPesanan(pesanan.status),
+                    warna = warnaStatusPesanan(pesanan.status)
                 )
             }
             Text(
                 text = pesanan.namaLayanan,
-                style = MaterialTheme.typography.titleLarge
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold
             )
             Text(
                 text = stringResource(R.string.format_jadwal, formatTanggal(pesanan.tanggal), pesanan.jam),
                 style = MaterialTheme.typography.bodyLarge
             )
             pesanan.namaPelanggan?.let { nama ->
-                Text(text = nama, style = MaterialTheme.typography.bodyMedium)
+                Text(
+                    text = nama,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
+            Text(
+                text = formatRupiah(pesanan.tarif),
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.secondary
+            )
         }
     }
 }

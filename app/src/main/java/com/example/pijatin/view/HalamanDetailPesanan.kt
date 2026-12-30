@@ -1,15 +1,17 @@
 package com.example.pijatin.view
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
@@ -34,10 +36,10 @@ import com.example.pijatin.viewmodel.DetailPesananViewModel
 import com.example.pijatin.viewmodel.PenyediaViewModel
 import com.example.pijatin.viewmodel.StatusSimpan
 import com.example.pijatin.viewmodel.StatusUIDetailPesanan
-import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import kotlinx.coroutines.launch
 
 // Detail Pesanan Pelanggan: Ubah alamat, Batalkan, dan Simpan Bukti (REQ-42, 44, 45, 61)
 @OptIn(ExperimentalMaterial3Api::class)
@@ -95,7 +97,10 @@ fun DetailPesananScreen(
                             enabled = viewModel.statusBatal !is StatusSimpan.Loading,
                             shape = MaterialTheme.shapes.small,
                             colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
-                            modifier = Modifier.fillMaxWidth()
+                            border = BorderStroke(dimensionResource(id = R.dimen.divider_tebal), MaterialTheme.colorScheme.error),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = dimensionResource(id = R.dimen.tinggi_tombol))
                         ) {
                             Text(stringResource(R.string.btn_batalkan))
                         }
@@ -103,7 +108,8 @@ fun DetailPesananScreen(
                         // Selain menunggu: tombol Batalkan tidak tampil, Pelanggan diarahkan menghubungi Admin (REQ-45)
                         Text(
                             text = stringResource(R.string.keterangan_hubungi_admin),
-                            style = MaterialTheme.typography.bodyMedium
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
 
@@ -118,10 +124,7 @@ fun DetailPesananScreen(
                     )
 
                     if (viewModel.statusBukti is StatusSimpan.Success) {
-                        Text(
-                            text = stringResource(R.string.bukti_berhasil_disimpan, pesanan.id),
-                            color = MaterialTheme.colorScheme.primary
-                        )
+                        PesanBerhasil(pesan = stringResource(R.string.bukti_berhasil_disimpan, pesanan.id))
                     }
                     PesanGagal(statusSimpan = viewModel.statusBukti)
                 }
@@ -168,56 +171,63 @@ fun DetailDataPesanan(
     pesanan: DataPesanan,
     modifier: Modifier = Modifier
 ) {
-    Card(
-        modifier = modifier,
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.primaryContainer,
-            contentColor = MaterialTheme.colorScheme.onPrimaryContainer
-        )
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(dimensionResource(id = R.dimen.padding_medium)),
-            verticalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_small))
-        ) {
+    val kosong = stringResource(R.string.tanpa_data)
+
+    KartuDetail(modifier = modifier) {
+        // Nomor pesanan dan status
+        Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = stringResource(R.string.format_nomor_pesanan, pesanan.id),
                 style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.weight(1f)
             )
-            BarisDetailData(labelResID = R.string.label_detail_status, itemDetail = labelStatusPesanan(pesanan.status))
-            BarisDetailData(labelResID = R.string.label_detail_layanan, itemDetail = pesanan.namaLayanan)
-            BarisDetailData(
-                labelResID = R.string.label_detail_durasi,
-                itemDetail = stringResource(R.string.format_durasi, pesanan.durasiMenit)
-            )
-            BarisDetailData(labelResID = R.string.label_detail_tarif, itemDetail = formatRupiah(pesanan.tarif))
-            BarisDetailData(
-                labelResID = R.string.label_detail_terapis,
-                itemDetail = stringResource(R.string.format_terapis, pesanan.namaTerapis, labelGender(pesanan.gender))
-            )
-            BarisDetailData(labelResID = R.string.label_detail_tanggal, itemDetail = formatTanggal(pesanan.tanggal))
-            BarisDetailData(labelResID = R.string.label_detail_jam, itemDetail = pesanan.jam)
-            BarisDetailData(
-                labelResID = R.string.label_detail_nama,
-                itemDetail = pesanan.namaPelanggan ?: stringResource(R.string.tanpa_data)
-            )
-            BarisDetailData(
-                labelResID = R.string.label_detail_whatsapp,
-                itemDetail = pesanan.noWhatsapp ?: stringResource(R.string.tanpa_data)
-            )
-            Text(text = stringResource(R.string.label_detail_alamat))
-            Text(text = pesanan.alamat, fontWeight = FontWeight.Bold)
-            Text(text = stringResource(R.string.label_detail_link_maps))
-            Text(
-                text = pesanan.linkMaps ?: stringResource(R.string.tanpa_data),
-                fontWeight = FontWeight.Bold
-            )
-            Text(
-                text = stringResource(R.string.keterangan_bayar_tunai),
-                style = MaterialTheme.typography.bodySmall
+            LabelStatus(
+                teks = labelStatusPesanan(pesanan.status),
+                warna = warnaStatusPesanan(pesanan.status)
             )
         }
+        HorizontalDivider(thickness = dimensionResource(id = R.dimen.divider_tebal))
+
+        // Layanan dan jadwal
+        BarisDetailData(labelResID = R.string.label_detail_layanan, itemDetail = pesanan.namaLayanan)
+        BarisDetailData(
+            labelResID = R.string.label_detail_durasi,
+            itemDetail = stringResource(R.string.format_durasi, pesanan.durasiMenit)
+        )
+        BarisDetailData(
+            labelResID = R.string.label_detail_terapis,
+            itemDetail = stringResource(R.string.format_terapis, pesanan.namaTerapis, labelGender(pesanan.gender))
+        )
+        BarisDetailData(labelResID = R.string.label_detail_tanggal, itemDetail = formatTanggal(pesanan.tanggal))
+        BarisDetailData(labelResID = R.string.label_detail_jam, itemDetail = pesanan.jam)
+        HorizontalDivider(thickness = dimensionResource(id = R.dimen.divider_tebal))
+
+        // Data Pelanggan dan alamat kunjungan
+        BarisDetailData(labelResID = R.string.label_detail_nama, itemDetail = pesanan.namaPelanggan ?: kosong)
+        BarisDetailData(labelResID = R.string.label_detail_whatsapp, itemDetail = pesanan.noWhatsapp ?: kosong)
+        BarisDetailPanjang(labelResID = R.string.label_detail_alamat, itemDetail = pesanan.alamat)
+        BarisTautanMaps(link = pesanan.linkMaps)
+        HorizontalDivider(thickness = dimensionResource(id = R.dimen.divider_tebal))
+
+        // Rincian tagihan
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = stringResource(R.string.label_total_tagihan),
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.weight(1f)
+            )
+            Text(
+                text = formatRupiah(pesanan.tarif),
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.secondary
+            )
+        }
+        Text(
+            text = stringResource(R.string.keterangan_bayar_tunai),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
     }
 }

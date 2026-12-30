@@ -87,10 +87,7 @@ fun ProfilScreen(
 
                     PesanGagal(statusSimpan = viewModel.statusSimpan)
                     if (viewModel.statusSimpan is StatusSimpan.Success) {
-                        Text(
-                            text = stringResource(R.string.profil_berhasil_disimpan),
-                            color = MaterialTheme.colorScheme.primary
-                        )
+                        PesanBerhasil(pesan = stringResource(R.string.profil_berhasil_disimpan))
                     }
 
                     TombolProses(
