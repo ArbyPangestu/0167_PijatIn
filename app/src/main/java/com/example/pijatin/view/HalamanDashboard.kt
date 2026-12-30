@@ -1,17 +1,22 @@
 package com.example.pijatin.view
 
 import androidx.annotation.StringRes
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ExitToApp
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.DateRange
@@ -35,6 +40,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
@@ -108,22 +114,33 @@ fun BodyDashboard(
     var konfirmasiKeluar by rememberSaveable { mutableStateOf(false) }
 
     Column(
-        modifier = modifier.padding(dimensionResource(id = R.dimen.padding_medium)),
+        modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_medium))
     ) {
-        Text(
-            text = stringResource(R.string.sapaan_admin),
-            style = MaterialTheme.typography.titleMedium
+        HeaderSambutan(
+            judul = stringResource(R.string.sapaan_admin_judul),
+            subjudul = stringResource(R.string.sapaan_admin)
         )
 
-        daftarMenu.forEach { menu ->
-            ItemMenu(menu = menu)
+        Column(
+            modifier = Modifier.padding(horizontal = dimensionResource(id = R.dimen.padding_medium)),
+            verticalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_medium))
+        ) {
+            Text(
+                text = stringResource(R.string.judul_menu_admin),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold
+            )
+
+            daftarMenu.forEach { menu ->
+                ItemMenu(menu = menu)
+            }
+
+            TombolKeluar(
+                sedangKeluar = sedangKeluar,
+                onClick = { konfirmasiKeluar = true }
+            )
         }
-
-        TombolKeluar(
-            sedangKeluar = sedangKeluar,
-            onClick = { konfirmasiKeluar = true }
-        )
     }
 
     // Dialog konfirmasi sebelum keluar
@@ -139,13 +156,14 @@ fun BodyDashboard(
     }
 }
 
-// Card satu menu Admin
+// Card satu menu Admin: ikon dalam lingkaran, judul, dan keterangan
 @Composable
 fun ItemMenu(menu: MenuAdmin, modifier: Modifier = Modifier) {
     Card(
-        modifier = modifier
-            .fillMaxWidth()
-            .clickable(onClick = menu.onClick),
+        onClick = menu.onClick,
+        modifier = modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.large,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
         elevation = CardDefaults.cardElevation(
             defaultElevation = dimensionResource(id = R.dimen.card_elevation)
         )
@@ -155,13 +173,21 @@ fun ItemMenu(menu: MenuAdmin, modifier: Modifier = Modifier) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_medium))
         ) {
-            Icon(
-                imageVector = menu.ikon,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(dimensionResource(id = R.dimen.ikon_menu_size))
-            )
-            Column {
+            Box(
+                modifier = Modifier
+                    .size(dimensionResource(id = R.dimen.ikon_bulat_size))
+                    .clip(CircleShape)
+                    .background(MaterialTheme.colorScheme.primaryContainer),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = menu.ikon,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(dimensionResource(id = R.dimen.ikon_menu_size))
+                )
+            }
+            Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = stringResource(menu.judulRes),
                     style = MaterialTheme.typography.titleMedium,
@@ -169,9 +195,15 @@ fun ItemMenu(menu: MenuAdmin, modifier: Modifier = Modifier) {
                 )
                 Text(
                     text = stringResource(menu.deskripsiRes),
-                    style = MaterialTheme.typography.bodyMedium
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
     }
 }
@@ -188,7 +220,10 @@ fun TombolKeluar(
         enabled = !sedangKeluar,
         shape = MaterialTheme.shapes.small,
         colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
-        modifier = modifier.fillMaxWidth()
+        border = BorderStroke(dimensionResource(id = R.dimen.divider_tebal), MaterialTheme.colorScheme.error),
+        modifier = modifier
+            .fillMaxWidth()
+            .heightIn(min = dimensionResource(id = R.dimen.tinggi_tombol))
     ) {
         if (sedangKeluar) {
             CircularProgressIndicator(
