@@ -31,6 +31,7 @@ interface ContainerApp {
     val repositoryJadwal: RepositoryJadwal
     val repositoryPesanan: RepositoryPesanan
     val repositoryPengguna: RepositoryPengguna
+    val repositoryBukti: RepositoryBukti
 }
 
 class DefaultContainerApp(context: Context) : ContainerApp {
@@ -151,6 +152,11 @@ class DefaultContainerApp(context: Context) : ContainerApp {
 
     override val repositoryPengguna: RepositoryPengguna by lazy {
         JaringanRepositoryPengguna(serviceApiPengguna)
+    }
+
+    // Berkas bukti pesanan disimpan di penyimpanan internal aplikasi
+    override val repositoryBukti: RepositoryBukti by lazy {
+        PenyimpananRepositoryBukti(context)
     }
 
     // Nama header dan endpoint yang tidak memicu pembaruan token
