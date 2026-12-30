@@ -195,6 +195,67 @@
     <string name="format_tanggal_tampil" translatable="false">EEEE, d MMMM yyyy</string>
     <string name="format_waktu_simpan" translatable="false">d MMMM yyyy HH:mm</string>
 
+    <!-- Judul halaman Admin -->
+    <string name="entry_layanan">Tambah Layanan</string>
+    <string name="edit_layanan">Ubah Layanan</string>
+    <string name="entry_terapis">Tambah Terapis</string>
+    <string name="edit_terapis">Ubah Terapis</string>
+    <string name="detail_terapis">Detail Terapis</string>
+    <string name="entry_jadwal">Tambah Jadwal</string>
+    <string name="edit_jadwal">Ubah Jadwal</string>
+    <string name="detail_jadwal">Detail Jadwal</string>
+    <string name="entry_pengguna">Tambah Pengguna</string>
+    <string name="edit_pengguna">Ubah Pengguna</string>
+    <string name="detail_pengguna">Detail Pengguna</string>
+
+    <!-- Pencarian dan filter Admin -->
+    <string name="cari_terapis">Cari nama terapis</string>
+    <string name="cari_pesanan_admin">Cari nama Pelanggan</string>
+    <string name="cari_pengguna">Cari nama atau email</string>
+    <string name="semua_gender">Semua gender</string>
+    <string name="semua_status">Semua status</string>
+    <string name="semua_peran">Semua peran</string>
+
+    <!-- Form Admin -->
+    <string name="field_nama_layanan">Nama Layanan*</string>
+    <string name="field_deskripsi">Deskripsi*</string>
+    <string name="field_durasi">Durasi (menit)*</string>
+    <string name="field_tarif">Tarif (Rp)*</string>
+    <string name="field_nama_terapis">Nama Terapis*</string>
+    <string name="field_gender">Gender*</string>
+    <string name="field_status">Status*</string>
+    <string name="field_terapis">Terapis*</string>
+    <string name="field_tanggal">Tanggal*</string>
+    <string name="field_jam">Jam*</string>
+    <string name="field_peran">Peran*</string>
+    <string name="terapis_aktif_kosong">Belum ada terapis aktif. Tambahkan terapis terlebih dahulu.</string>
+
+    <!-- Status dan peran -->
+    <string name="status_aktif">Aktif</string>
+    <string name="status_nonaktif">Nonaktif</string>
+    <string name="status_tersedia">Tersedia</string>
+    <string name="status_dipesan">Dipesan</string>
+    <string name="peran_admin">Admin</string>
+    <string name="peran_pelanggan">Pelanggan</string>
+
+    <!-- Label detail Admin -->
+    <string name="label_detail_gender">Gender :</string>
+    <string name="label_detail_email">Email :</string>
+    <string name="label_detail_peran">Peran :</string>
+
+    <!-- Aksi pesanan Admin -->
+    <string name="btn_konfirmasi">Konfirmasi</string>
+    <string name="btn_selesai">Selesai (Sudah Dibayar)</string>
+    <string name="keterangan_pesanan_selesai">Pesanan sudah selesai dan dibayar tunai, status tidak dapat diubah lagi.</string>
+    <string name="keterangan_jadwal_dipesan">Jadwal sudah dipesan sehingga tidak dapat diubah atau dihapus.</string>
+
+    <!-- Dialog hapus Admin -->
+    <string name="tanya_hapus_layanan">Apakah yakin akan menghapus layanan ini?</string>
+    <string name="tanya_hapus_terapis">Apakah yakin akan menghapus terapis ini?</string>
+    <string name="tanya_hapus_jadwal">Apakah yakin akan menghapus jadwal ini?</string>
+    <string name="tanya_hapus_pesanan">Apakah yakin akan menghapus pesanan ini?</string>
+    <string name="tanya_hapus_pengguna">Apakah yakin akan menghapus akun ini?</string>
+
     <!-- Format angka, harga, dan tanggal -->
     <string name="format_harga">Rp %1$s</string>
     <string name="locale_harga" translatable="false">id-ID</string>
