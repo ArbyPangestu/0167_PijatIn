@@ -43,7 +43,10 @@
     <string name="sudah_punya_akun">Sudah punya akun? Masuk</string>
     <string name="register_gagal">Registrasi gagal, periksa kembali data</string>
     <string name="register_berhasil">Registrasi berhasil, silakan login</string>
-    <string name="petunjuk_password">Minimal 8 karakter, berisi huruf dan angka, tanpa spasi</string>
+    <string name="petunjuk_password">Minimal %1$d karakter, berisi huruf dan angka, tanpa spasi</string>
+    <string name="petunjuk_password_login">Masukkan password akun Anda</string>
+    <string name="petunjuk_email">Contoh: nama@gmail.com</string>
+    <string name="petunjuk_nama">Hanya huruf dan spasi, %1$d sampai %2$d karakter</string>
 
     <!-- Splash -->
     <string name="memeriksa_sesi">Memeriksa sesi login…</string>
@@ -227,6 +230,10 @@
     <string name="field_deskripsi">Deskripsi*</string>
     <string name="field_durasi">Durasi (menit)*</string>
     <string name="field_tarif">Tarif (Rp)*</string>
+    <string name="petunjuk_nama_layanan">Contoh: Pijat Tradisional (hanya huruf dan spasi)</string>
+    <string name="petunjuk_deskripsi">%1$d sampai %2$d karakter, jelaskan teknik dan manfaat layanan</string>
+    <string name="petunjuk_durasi">Angka %1$d sampai %2$d menit</string>
+    <string name="petunjuk_tarif">Contoh: 100000 (angka tanpa titik)</string>
     <string name="field_nama_terapis">Nama Terapis*</string>
     <string name="field_gender">Gender*</string>
     <string name="field_status">Status*</string>

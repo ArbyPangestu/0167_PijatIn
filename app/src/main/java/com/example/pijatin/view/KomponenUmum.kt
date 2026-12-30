@@ -296,10 +296,10 @@ fun teksValidasi(pesan: PesanValidasi): String {
 
 // Teks bantuan di bawah kolom input, berwarna merah jika ada kesalahan
 @Composable
-fun TeksBantuanInput(pesan: PesanValidasi?, @StringRes petunjukRes: Int? = null) {
+fun TeksBantuanInput(pesan: PesanValidasi?, @StringRes petunjukRes: Int? = null, vararg batas: Int) {
     when {
         pesan != null -> Text(teksValidasi(pesan))
-        petunjukRes != null -> Text(stringResource(petunjukRes))
+        petunjukRes != null -> Text(stringResource(petunjukRes, *batas.toTypedArray()))
     }
 }
 
