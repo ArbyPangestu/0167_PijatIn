@@ -13,7 +13,7 @@ import kotlinx.coroutines.launch
 import retrofit2.HttpException
 import java.io.IOException
 
-// Status tampilan detail layanan
+// Status tampilan detail layanan (Pelanggan dan Admin)
 sealed interface StatusUIDetailLayanan {
     data class Success(val satuLayanan: DataLayanan) : StatusUIDetailLayanan
     object Error : StatusUIDetailLayanan
@@ -29,6 +29,10 @@ class DetailLayananViewModel(
     private val idLayanan: Int = checkNotNull(savedStateHandle[DestinasiDetailLayanan.itemIdArg])
 
     var statusUIDetail: StatusUIDetailLayanan by mutableStateOf(StatusUIDetailLayanan.Loading)
+        private set
+
+    // Hasil menghapus layanan (khusus Admin)
+    var statusHapus: StatusSimpan by mutableStateOf(StatusSimpan.Idle)
         private set
 
     init {
@@ -49,5 +53,12 @@ class DetailLayananViewModel(
                 StatusUIDetailLayanan.Error
             }
         }
+    }
+
+    // Menghapus layanan; ditolak server jika sudah dipakai pesanan (REQ-16)
+    suspend fun hapusSatuLayanan(): Boolean {
+        statusHapus = StatusSimpan.Loading
+        statusHapus = jalankanAksi { repositoryLayanan.hapusSatuLayanan(idLayanan) }
+        return statusHapus is StatusSimpan.Success
     }
 }
