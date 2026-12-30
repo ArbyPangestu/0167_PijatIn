@@ -5,7 +5,7 @@
 
     <!-- Umum -->
     <string name="back">Kembali</string>
-    <string name="loading">Loading..</string>
+    <string name="loading">Memuat data…</string>
     <string name="gagal">Gagal memuat data</string>
     <string name="retry">Coba Lagi</string>
     <string name="server_tidak_terhubung">Tidak dapat terhubung ke server</string>
@@ -50,13 +50,17 @@
 
     <!-- Beranda Pelanggan -->
     <string name="beranda">Layanan Pijat</string>
+    <string name="sapaan_pelanggan">Waktunya rileks sejenak</string>
+    <string name="deskripsi_sapaan_pelanggan">Pilih paket pijat, terapis datang ke rumah Anda</string>
     <string name="cari_layanan">Cari nama layanan</string>
     <string name="format_durasi">%1$d menit</string>
     <string name="label_durasi_tarif">%1$s · %2$s</string>
 
     <!-- Dashboard Admin -->
     <string name="dashboard_admin">Dashboard Admin</string>
-    <string name="sapaan_admin">Kelola data layanan pijat panggilan</string>
+    <string name="sapaan_admin_judul">Halo, Admin</string>
+    <string name="sapaan_admin">Kelola layanan, terapis, jadwal, dan pesanan pijat panggilan</string>
+    <string name="judul_menu_admin">Menu Pengelolaan Data</string>
     <string name="kelola_layanan">Kelola Layanan</string>
     <string name="kelola_terapis">Kelola Terapis</string>
     <string name="kelola_jadwal">Kelola Jadwal</string>
@@ -147,6 +151,8 @@
     <string name="label_detail_alamat">Alamat :</string>
     <string name="label_detail_link_maps">Tautan Google Maps :</string>
     <string name="label_detail_status">Status :</string>
+    <string name="label_total_tagihan">Total Tagihan</string>
+    <string name="tautan_gagal_dibuka">Tautan tidak dapat dibuka di perangkat ini</string>
 
     <!-- Form data diri -->
     <string name="judul_data_diri">Data Diri dan Alamat Kunjungan</string>
