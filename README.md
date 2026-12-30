@@ -45,12 +45,15 @@ Akun Admin awal: `admin@pijatin.com` / `Admin12345`. Akun Pelanggan dibuat melal
 - Pilih jadwal tersedia dengan filter tanggal dan gender terapis.
 - Form pemesanan yang terisi otomatis dari profil.
 - Riwayat pesanan dengan pencarian nama layanan dan filter status.
-- Detail pesanan: Ubah alamat dan Batalkan (saat menunggu), serta Simpan Bukti.
+- Detail pesanan: total tagihan dan keterangan bayar tunai, tautan Google Maps yang dapat dibuka di aplikasi peta atau browser, Ubah alamat dan Batalkan (saat menunggu), serta Simpan Bukti.
 - Bukti Tersimpan: daftar dan isi berkas `bukti_pesanan_[nomor].txt`, dapat dibuka tanpa internet.
 - Profil: ubah data diri dan Keluar.
 
 **Admin** (Dashboard dengan menu dan tombol Keluar)
-- Kelola Layanan, Kelola Terapis, Kelola Jadwal, dan Kelola Pengguna: daftar, pencarian atau filter, tambah, detail, ubah, dan hapus dengan konfirmasi.
+- Kelola Layanan: daftar, pencarian nama, tambah, detail, ubah, dan hapus dengan konfirmasi.
+- Kelola Terapis: daftar, pencarian nama, filter gender, tambah, detail, ubah (termasuk status aktif atau nonaktif), dan hapus dengan konfirmasi.
+- Kelola Jadwal: daftar urut tanggal dan jam, filter tanggal, gender terapis, dan status, tambah, ubah, dan hapus dengan konfirmasi.
+- Kelola Pengguna: daftar, pencarian nama atau email, filter peran, tambah akun, ubah data diri, dan hapus dengan konfirmasi.
 - Kelola Pesanan: pencarian nama Pelanggan, filter tanggal dan status, serta tombol Konfirmasi, Selesai, Batalkan, dan Hapus sesuai status.
 
 ## 5. Validasi Input
@@ -63,6 +66,7 @@ Aturan di aplikasi sama dengan backend, sehingga kesalahan terlihat sebelum data
 - Tautan Google Maps: opsional, jika diisi harus tautan Google Maps yang valid.
 - Deskripsi 10 sampai 500 karakter, durasi 1 sampai 90 menit, tarif 1 sampai 10.000.000 (kolom angka hanya menerima angka).
 - Tanggal jadwal tidak dapat memilih tanggal yang sudah lewat; jam memakai pilihan jam sesi.
+- Pesan kesalahan muncul setelah kolom diisi atau diubah. Kolom wajib yang dikosongkan kembali menampilkan pesan "... wajib diisi".
 - Tombol simpan nonaktif sampai semua isian valid, dan menampilkan indikator loading selama proses.
 
 ## 6. Progress Mingguan (Weekly Progress)
@@ -82,6 +86,8 @@ Berikut adalah linimasa pengembangan aplikasi Android PijatIn berdasarkan riwaya
 - **Autentikasi dan Navigasi Peran** (`c05cd00`, `382faae`, `5362c53`, `37ff7a7`, `0e95563`): Splash, Login, Register, Beranda Pelanggan, Dashboard Admin, Keluar, dan kembali ke Login saat sesi habis.
 - **Halaman Pelanggan** (`e705822`, `0a940b8`, `b47bc99`, `04220be`, `4a93a23`, `57a35b6`, `718b27b`, `c784b8f`, `83159c8`): alur pemesanan lengkap, riwayat, detail pesanan, bukti tersimpan, dan profil.
 - **Halaman Admin** (`d1547e0`, `befa990`, `c1c11f1`, `8d1c4db`, `3001954`, `e14c5c9`, `2682e46`): CRUDS layanan, terapis, jadwal, dan pengguna, serta pengelolaan status pesanan.
+- **Penyempurnaan Tampilan** (`e77910d`, `379a652`, `51ef6dc`, `3c8899b`, `e00f0a2`, `62900c4`, `6bfbb36`, `f5fc169`, `a8e7803`): palet warna nuansa spa (hijau sage, terakota, krem), logo teratai, header sapaan, kartu daftar, label status, dan tautan Google Maps yang dapat dibuka.
+- **Validasi dan Kesesuaian SRS** (`d8a548b`, `e308719`): pesan "wajib diisi" pada kolom yang dikosongkan kembali, dan filter Kelola Terapis disesuaikan dengan REQ-24 (pencarian nama dan filter gender).
 
 ## 7. Status Fitur
 | Fitur | Status |
