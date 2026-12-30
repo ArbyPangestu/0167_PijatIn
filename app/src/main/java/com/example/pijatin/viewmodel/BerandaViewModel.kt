@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.pijatin.modeldata.DataLayanan
 import com.example.pijatin.repositori.RepositoryLayanan
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -56,6 +57,9 @@ class BerandaViewModel(private val repositoryLayanan: RepositoryLayanan) : ViewM
         listLayanan = StatusUiLayanan.Loading
         listLayanan = try {
             StatusUiLayanan.Success(repositoryLayanan.getDataLayanan(kataCari.rapikan()))
+        } catch (e: CancellationException) {
+            // Pencarian lama dibatalkan karena ada pencarian baru
+            throw e
         } catch (e: IOException) {
             StatusUiLayanan.Error
         } catch (e: HttpException) {
