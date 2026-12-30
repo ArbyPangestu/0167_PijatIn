@@ -274,9 +274,7 @@ fun FormDataDiri(
                 onValueChange = { namaDisentuh = true; onValueChange(detail.copy(nama = it.take(BatasInput.NAMA_MAKS))) },
                 label = { Text(stringResource(R.string.field_nama)) },
                 isError = galatNamaTampil != null,
-                supportingText = if (galatNamaTampil != null) {
-                    { Text(teksValidasi(galatNamaTampil)) }
-                } else null,
+                supportingText = { TeksBantuanInput(galatNamaTampil, R.string.petunjuk_nama, BatasInput.NAMA_MIN, BatasInput.NAMA_MAKS) },
                 modifier = Modifier.fillMaxWidth(),
                 enabled = enabled,
                 singleLine = true

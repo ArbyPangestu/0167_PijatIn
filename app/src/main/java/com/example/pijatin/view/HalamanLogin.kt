@@ -166,9 +166,7 @@ fun FormLogin(
             label = { Text(stringResource(R.string.email)) },
             leadingIcon = { Icon(imageVector = Icons.Default.Email, contentDescription = null) },
             isError = galatEmailTampil != null,
-            supportingText = if (galatEmailTampil != null) {
-                { Text(teksValidasi(galatEmailTampil)) }
-            } else null,
+            supportingText = { TeksBantuanInput(galatEmailTampil, R.string.petunjuk_email) },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
             modifier = Modifier.fillMaxWidth(),
             enabled = enabled,
@@ -188,9 +186,7 @@ fun FormLogin(
             leadingIcon = { Icon(imageVector = Icons.Default.Lock, contentDescription = null) },
             visualTransformation = PasswordVisualTransformation(),
             isError = galatPasswordTampil != null,
-            supportingText = if (galatPasswordTampil != null) {
-                { Text(teksValidasi(galatPasswordTampil)) }
-            } else null,
+            supportingText = { TeksBantuanInput(galatPasswordTampil, R.string.petunjuk_password_login) },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
             modifier = Modifier.fillMaxWidth(),
             enabled = enabled,

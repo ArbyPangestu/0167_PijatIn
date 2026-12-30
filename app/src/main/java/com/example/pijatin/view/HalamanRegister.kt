@@ -166,9 +166,7 @@ fun FormRegister(
             label = { Text(stringResource(R.string.email)) },
             leadingIcon = { Icon(imageVector = Icons.Default.Email, contentDescription = null) },
             isError = galatEmailTampil != null,
-            supportingText = if (galatEmailTampil != null) {
-                { Text(teksValidasi(galatEmailTampil)) }
-            } else null,
+            supportingText = { TeksBantuanInput(galatEmailTampil, R.string.petunjuk_email) },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
             modifier = Modifier.fillMaxWidth(),
             enabled = enabled,
@@ -188,7 +186,7 @@ fun FormRegister(
             leadingIcon = { Icon(imageVector = Icons.Default.Lock, contentDescription = null) },
             visualTransformation = PasswordVisualTransformation(),
             isError = galatPasswordTampil != null,
-            supportingText = { TeksBantuanInput(galatPasswordTampil, R.string.petunjuk_password) },
+            supportingText = { TeksBantuanInput(galatPasswordTampil, R.string.petunjuk_password, BatasInput.PASSWORD_MIN) },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
             modifier = Modifier.fillMaxWidth(),
             enabled = enabled,
