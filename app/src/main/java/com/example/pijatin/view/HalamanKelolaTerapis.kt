@@ -4,11 +4,12 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
@@ -17,8 +18,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
@@ -58,6 +57,7 @@ import com.example.pijatin.viewmodel.StatusSimpan
 import com.example.pijatin.viewmodel.StatusUIDetailTerapis
 import com.example.pijatin.viewmodel.StatusUiTerapis
 import com.example.pijatin.viewmodel.UIStateTerapis
+import com.example.pijatin.viewmodel.tampilJika
 import kotlinx.coroutines.launch
 
 // Teks status terapis untuk ditampilkan
@@ -68,7 +68,7 @@ fun labelStatusTerapis(status: String): String = when (status) {
     else -> status
 }
 
-// Kelola Terapis: daftar, cari nama, filter gender dan status (REQ-21, REQ-24)
+// Kelola Terapis: daftar, cari nama, dan filter gender (REQ-21, REQ-24)
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun KelolaTerapisScreen(
@@ -122,13 +122,6 @@ fun KelolaTerapisScreen(
                 onPilih = viewModel::updateFilterGender
             )
 
-            FilterPilihan(
-                pilihan = listOf("" to stringResource(R.string.semua_status)) +
-                        StatusTerapis.pilihanStatus.map { it to labelStatusTerapis(it) },
-                dipilih = viewModel.filterStatus,
-                onPilih = viewModel::updateFilterStatus
-            )
-
             when (val status = viewModel.listTerapis) {
                 is StatusUiTerapis.Loading -> LoadingScreen()
 
@@ -140,7 +133,7 @@ fun KelolaTerapisScreen(
                 is StatusUiTerapis.Success -> if (status.terapis.isEmpty()) {
                     TeksDataKosong()
                 } else {
-                    LazyColumn {
+                    LazyColumn(contentPadding = PaddingValues(bottom = dimensionResource(id = R.dimen.ruang_fab))) {
                         items(items = status.terapis, key = { it.id }) { terapis ->
                             ItemTerapis(
                                 terapis = terapis,
@@ -159,26 +152,32 @@ fun KelolaTerapisScreen(
 // Card satu terapis: nama, gender, dan status
 @Composable
 fun ItemTerapis(terapis: DataTerapis, modifier: Modifier = Modifier) {
-    Card(
-        modifier = modifier.fillMaxWidth(),
-        elevation = CardDefaults.cardElevation(
-            defaultElevation = dimensionResource(id = R.dimen.card_elevation)
-        )
-    ) {
+    KartuDaftar(modifier = modifier) {
         Row(
-            modifier = Modifier.padding(dimensionResource(id = R.dimen.padding_large)),
-            verticalAlignment = Alignment.CenterVertically
+            modifier = Modifier.padding(dimensionResource(id = R.dimen.padding_medium)),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_medium))
         ) {
-            Column {
-                Text(text = terapis.nama, style = MaterialTheme.typography.titleLarge)
-                Text(text = labelGender(terapis.gender), style = MaterialTheme.typography.bodyLarge)
+            LogoBulat(
+                warnaLatar = MaterialTheme.colorScheme.secondaryContainer,
+                warnaLogo = MaterialTheme.colorScheme.secondary,
+                modifier = Modifier.size(dimensionResource(id = R.dimen.ikon_bulat_size))
+            )
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = terapis.nama,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold
+                )
+                Text(
+                    text = labelGender(terapis.gender),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
-            Spacer(Modifier.weight(1f))
-            Text(
-                text = labelStatusTerapis(terapis.status),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                color = if (terapis.status == StatusTerapis.AKTIF) {
+            LabelStatus(
+                teks = labelStatusTerapis(terapis.status),
+                warna = if (terapis.status == StatusTerapis.AKTIF) {
                     MaterialTheme.colorScheme.primary
                 } else {
                     MaterialTheme.colorScheme.error
@@ -275,14 +274,16 @@ fun EntryTerapisBody(
         verticalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_medium)),
         modifier = modifier.padding(dimensionResource(id = R.dimen.padding_medium))
     ) {
+        var namaDisentuh by rememberSaveable { mutableStateOf(false) }
+        val galatNamaTampil = uiStateTerapis.galatNama.tampilJika(detail.nama, namaDisentuh)
         // Nama terapis: hanya huruf dan spasi
         OutlinedTextField(
             value = detail.nama,
-            onValueChange = { onTerapisValueChange(detail.copy(nama = it.take(BatasInput.NAMA_MAKS))) },
+            onValueChange = { namaDisentuh = true; onTerapisValueChange(detail.copy(nama = it.take(BatasInput.NAMA_MAKS))) },
             label = { Text(stringResource(R.string.field_nama_terapis)) },
-            isError = uiStateTerapis.galatNama != null,
-            supportingText = if (uiStateTerapis.galatNama != null) {
-                { Text(teksValidasi(uiStateTerapis.galatNama)) }
+            isError = galatNamaTampil != null,
+            supportingText = if (galatNamaTampil != null) {
+                { Text(teksValidasi(galatNamaTampil)) }
             } else null,
             modifier = Modifier.fillMaxWidth(),
             enabled = enabled,
@@ -438,29 +439,5 @@ fun DetailTerapisScreen(
             },
             onDeleteCancel = { deleteConfirmationRequired = false }
         )
-    }
-}
-
-// Card detail berwarna primaryContainer berisi baris-baris detail
-@Composable
-fun KartuDetail(
-    modifier: Modifier = Modifier,
-    isi: @Composable () -> Unit
-) {
-    Card(
-        modifier = modifier,
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.primaryContainer,
-            contentColor = MaterialTheme.colorScheme.onPrimaryContainer
-        )
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(dimensionResource(id = R.dimen.padding_medium)),
-            verticalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_medium))
-        ) {
-            isi()
-        }
     }
 }

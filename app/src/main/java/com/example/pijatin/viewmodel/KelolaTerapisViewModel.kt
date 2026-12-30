@@ -34,9 +34,6 @@ class KelolaTerapisViewModel(private val repositoryTerapis: RepositoryTerapis) :
     var filterGender by mutableStateOf("")
         private set
 
-    var filterStatus by mutableStateOf("")
-        private set
-
     private var jobMuat: Job? = null
 
     init {
@@ -58,11 +55,6 @@ class KelolaTerapisViewModel(private val repositoryTerapis: RepositoryTerapis) :
         loadTerapis()
     }
 
-    fun updateFilterStatus(status: String) {
-        filterStatus = status
-        loadTerapis()
-    }
-
     fun loadTerapis() {
         jobMuat?.cancel()
         jobMuat = viewModelScope.launch { ambilTerapis() }
@@ -75,7 +67,8 @@ class KelolaTerapisViewModel(private val repositoryTerapis: RepositoryTerapis) :
                 repositoryTerapis.getDataTerapis(
                     cari = kataCari.rapikan(),
                     gender = filterGender.ifBlank { null },
-                    status = filterStatus.ifBlank { null }
+                    // Daftar Admin menampilkan terapis aktif dan nonaktif
+                    status = null
                 )
             )
         } catch (e: CancellationException) {
