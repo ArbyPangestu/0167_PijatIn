@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -18,7 +19,11 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
@@ -26,6 +31,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.style.TextAlign
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.pijatin.R
 import com.example.pijatin.uicontroller.route.DestinasiLogin
@@ -35,6 +41,7 @@ import com.example.pijatin.viewmodel.LoginViewModel
 import com.example.pijatin.viewmodel.PenyediaViewModel
 import com.example.pijatin.viewmodel.StatusSimpan
 import com.example.pijatin.viewmodel.UIStateLogin
+import com.example.pijatin.viewmodel.tampilJika
 import kotlinx.coroutines.launch
 
 // Halaman login Admin dan Pelanggan
@@ -93,7 +100,8 @@ fun LoginBody(
         verticalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_medium)),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        // Judul aplikasi
+        // Logo dan nama aplikasi
+        LogoBulat(modifier = Modifier.size(dimensionResource(id = R.dimen.logo_size)))
         Text(
             text = stringResource(R.string.app_name),
             style = MaterialTheme.typography.headlineLarge,
@@ -104,7 +112,9 @@ fun LoginBody(
         // Deskripsi
         Text(
             text = stringResource(R.string.deskripsi_login),
-            style = MaterialTheme.typography.bodyMedium
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center
         )
 
         // Form email dan password
@@ -147,15 +157,17 @@ fun FormLogin(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_medium))
     ) {
+        var emailDisentuh by rememberSaveable { mutableStateOf(false) }
+        val galatEmailTampil = uiStateLogin.galatEmail.tampilJika(detailLogin.email, emailDisentuh)
         // Input email, maksimal 100 karakter dan harus berformat email
         OutlinedTextField(
             value = detailLogin.email,
-            onValueChange = { onValueChange(detailLogin.copy(email = it.take(BatasInput.EMAIL_MAKS))) },
+            onValueChange = { emailDisentuh = true; onValueChange(detailLogin.copy(email = it.take(BatasInput.EMAIL_MAKS))) },
             label = { Text(stringResource(R.string.email)) },
             leadingIcon = { Icon(imageVector = Icons.Default.Email, contentDescription = null) },
-            isError = uiStateLogin.galatEmail != null,
-            supportingText = if (uiStateLogin.galatEmail != null) {
-                { Text(teksValidasi(uiStateLogin.galatEmail)) }
+            isError = galatEmailTampil != null,
+            supportingText = if (galatEmailTampil != null) {
+                { Text(teksValidasi(galatEmailTampil)) }
             } else null,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
             modifier = Modifier.fillMaxWidth(),
@@ -163,15 +175,22 @@ fun FormLogin(
             singleLine = true
         )
 
+        var passwordDisentuh by rememberSaveable { mutableStateOf(false) }
+        val galatPasswordTampil = uiStateLogin.galatPassword.tampilJika(detailLogin.password, passwordDisentuh)
         // Input password, spasi tidak diterima
         OutlinedTextField(
             value = detailLogin.password,
             onValueChange = {
+                passwordDisentuh = true
                 onValueChange(detailLogin.copy(password = it.filterNot { c -> c.isWhitespace() }.take(BatasInput.PASSWORD_MAKS)))
             },
             label = { Text(stringResource(R.string.password)) },
             leadingIcon = { Icon(imageVector = Icons.Default.Lock, contentDescription = null) },
             visualTransformation = PasswordVisualTransformation(),
+            isError = galatPasswordTampil != null,
+            supportingText = if (galatPasswordTampil != null) {
+                { Text(teksValidasi(galatPasswordTampil)) }
+            } else null,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
             modifier = Modifier.fillMaxWidth(),
             enabled = enabled,

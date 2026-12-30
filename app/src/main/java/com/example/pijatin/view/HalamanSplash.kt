@@ -1,14 +1,12 @@
 package com.example.pijatin.view
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -16,6 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -45,11 +44,15 @@ fun SplashScreen(
         }
     }
 
+    // Latar gradasi hijau sage ke terakota
+    val warnaGradasi = listOf(MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.secondary)
+
     Scaffold(modifier = modifier) { innerPadding ->
         Column(
             modifier = Modifier
-                .padding(innerPadding)
                 .fillMaxSize()
+                .background(Brush.verticalGradient(warnaGradasi))
+                .padding(innerPadding)
                 .padding(dimensionResource(id = R.dimen.padding_extra_large)),
             verticalArrangement = Arrangement.spacedBy(
                 dimensionResource(id = R.dimen.padding_medium),
@@ -58,29 +61,30 @@ fun SplashScreen(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             // Logo dan nama aplikasi
-            Icon(
-                imageVector = Icons.Default.Favorite,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
+            LogoBulat(
+                warnaLatar = MaterialTheme.colorScheme.onPrimary,
+                warnaLogo = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(dimensionResource(id = R.dimen.logo_size))
             )
             Text(
                 text = stringResource(R.string.app_name),
                 style = MaterialTheme.typography.headlineLarge,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.primary
+                color = MaterialTheme.colorScheme.onPrimary
             )
             Text(
                 text = stringResource(R.string.tagline),
                 style = MaterialTheme.typography.bodyMedium,
-                textAlign = TextAlign.Center
+                textAlign = TextAlign.Center,
+                color = MaterialTheme.colorScheme.onPrimary
             )
 
             // Indikator selama sesi diperiksa
-            CircularProgressIndicator()
+            CircularProgressIndicator(color = MaterialTheme.colorScheme.onPrimary)
             Text(
                 text = stringResource(R.string.memeriksa_sesi),
-                style = MaterialTheme.typography.bodySmall
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onPrimary
             )
         }
     }
